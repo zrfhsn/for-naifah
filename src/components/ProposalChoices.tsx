@@ -12,8 +12,7 @@ export default function ProposalChoices({ onYes }: { onYes: () => void }) {
   const [declined, setDeclined] = useState(false);
   const index = attempts === 0 ? 0 : 1 + (attempts - 1) % (REPLIES.length - 1);
   const growth = Math.min(attempts, 5);
-  const [gifFailed, setGifFailed] = useState(false);
-  const gif = `${import.meta.env.BASE_URL}proposal/reaction${index + 1}.gif`;
+  
 
   if (declined) return <div role="status" style={{ color: '#5a2030', padding: '1rem' }}>
     <p>Thank you for being honest, Naifah. ♡</p>
@@ -22,15 +21,30 @@ export default function ProposalChoices({ onYes }: { onYes: () => void }) {
 
   return <section style={{ textAlign: 'center', color: '#5a2030' }}>
     <div style={{ height: 100, display: 'grid', placeItems: 'center' }}>
-      {gifFailed ? <span style={{ fontSize: 52 }} aria-hidden="true">{MOODS[index]}</span> :
-        <img key={gif} src={gif} alt="" onError={() => setGifFailed(true)} style={{ maxWidth: '100%', height: 100, objectFit: 'contain', borderRadius: 12 }} />}
+      <svg key={index} width="130" height="100" viewBox="0 0 130 100" role="img" aria-label="Playful animated reaction">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 2;0 -4;0 2" dur="1.4s" repeatCount="indefinite" />
+          <circle cx="42" cy="29" r="14" fill="#bd8e77" stroke="#765044" strokeWidth="2" />
+          <circle cx="88" cy="29" r="14" fill="#bd8e77" stroke="#765044" strokeWidth="2" />
+          <ellipse cx="65" cy="53" rx="36" ry="31" fill="#e2bba3" stroke="#765044" strokeWidth="2" />
+          <ellipse cx="53" cy="49" rx="4" ry={index === 1 ? 7 : 5} fill="#4a302a" />
+          <ellipse cx="77" cy="49" rx="4" ry={index === 1 ? 7 : 5} fill="#4a302a" />
+          <ellipse cx="65" cy="64" rx="15" ry="11" fill="#fae1d0" />
+          <ellipse cx="65" cy="59" rx="5" ry="3" fill="#765044" />
+          <path d={index === 1 ? "M59 69 Q65 63 71 69" : "M59 65 Q65 73 71 65"} stroke="#765044" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <ellipse cx="44" cy="61" rx="6" ry="3" fill="#e98c9e" />
+          <ellipse cx="86" cy="61" rx="6" ry="3" fill="#e98c9e" />
+        </g>
+        <text x="105" y="26" fontSize="22" textAnchor="middle">{MOODS[index]}<animate attributeName="opacity" values="0.65;1;0.65" dur="1.4s" repeatCount="indefinite" /></text>
+        <path d="M65 94 C48 82 47 73 54 71 Q61 68 65 76 Q70 68 77 71 C85 76 80 86 65 94Z" fill="#e8375a" />
+      </svg>
     </div>
     <h2 style={{ fontFamily: 'Playfair Display, serif', color: '#e8375a', fontSize: '1.2rem', margin: '12px 0' }}>
       Naifah, will you be my girlfriend?
     </h2>
     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10 }}>
       <button type="button" onClick={onYes} style={{ background: '#e8375a', color: '#fff5f0', border: 0, borderRadius: 6, padding: `${10 + growth * 2}px ${18 + growth * 4}px`, fontSize: `${16 + growth * 2}px`, cursor: 'pointer', transition: 'all .25s ease' }}>Yes ♥</button>
-      <button type="button" onClick={() => { setAttempts(n => n + 1); setGifFailed(false); }} style={{ border: '1px solid #e8375a', background: 'transparent', color: '#a12a48', borderRadius: 6, padding: '10px 14px', cursor: 'pointer', maxWidth: '100%' }}><span aria-live="polite">{REPLIES[index]}</span></button>
+      <button type="button" onClick={() => { setAttempts(n => n + 1); }} style={{ border: '1px solid #e8375a', background: 'transparent', color: '#a12a48', borderRadius: 6, padding: '10px 14px', cursor: 'pointer', maxWidth: '100%' }}><span aria-live="polite">{REPLIES[index]}</span></button>
     </div>
     <button type="button" onClick={() => setDeclined(true)} style={{ color: '#75505b', background: 'transparent', border: 0, textDecoration: 'underline', cursor: 'pointer', padding: '14px 8px 5px', fontSize: 13 }}>No, thank you</button>
   </section>;
