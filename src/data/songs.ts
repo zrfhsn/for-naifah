@@ -43,5 +43,10 @@ export const SONGS = [
     "id": "JV4IE_4Q7UM",
     "title": "Bibhor",
     "artist": "Level Five"
+  },
+  {
+    "id": "vGJTaP6anOU",
+    "title": "Can't Help Falling in Love",
+    "artist": "Elvis Presley"
   }
 ];
