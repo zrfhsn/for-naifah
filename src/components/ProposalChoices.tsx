@@ -9,17 +9,11 @@ const MOODS = ['🐻', '🥺', '🌷', '💐', '💌', '📝', '✨'];
 
 export default function ProposalChoices({ onYes }: { onYes: () => void }) {
   const [attempts, setAttempts] = useState(0);
-  const [declined, setDeclined] = useState(false);
   const index = attempts === 0 ? 0 : 1 + (attempts - 1) % (REPLIES.length - 1);
   const growth = Math.min(attempts, 5);
   
 
-  if (declined) return <div role="status" style={{ color: '#5a2030', padding: '1rem' }}>
-    <p>Take your time, Naifah. ♡</p>
-  </div>;
-
   return <section style={{ textAlign: 'center', color: '#5a2030', position: 'relative' }}>
-    <button type="button" aria-label="Close proposal" title="Close proposal" onClick={() => setDeclined(true)} style={{ position: 'absolute', top: 0, right: 0, background: 'transparent', border: 0, color: '#75505b', fontSize: 20, lineHeight: 1, padding: 8, cursor: 'pointer' }}>×</button>
     <div style={{ height: 100, display: 'grid', placeItems: 'center' }}>
       <svg key={index} width="130" height="100" viewBox="0 0 130 100" role="img" aria-label="Playful animated reaction">
         <g>

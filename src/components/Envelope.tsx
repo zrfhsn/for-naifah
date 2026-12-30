@@ -75,6 +75,21 @@ export default function Envelope() {
     };
   }, []);
 
+  useEffect(() => {
+    if (isOpen || saidYes) return;
+    if (hintRef.current) animate(hintRef.current, { opacity: 0.8, duration: 200 });
+    if (flapRef.current) animate(flapRef.current, { rotateX: 0, duration: 300 });
+  }, [isOpen, saidYes]);
+
+  useEffect(() => {
+    if (!isOpen || saidYes) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, saidYes]);
+
   const handleOpen = () => {
     if (isOpen) return;
     setIsOpen(true);
@@ -219,6 +234,7 @@ export default function Envelope() {
           boxShadow: "0 16px 60px rgba(232, 55, 90, 0.3)",
           textAlign: "center",
           pointerEvents: isOpen ? "auto" : "none",
+          visibility: isOpen ? "visible" : "hidden",
         }}
       >
         {/* Gold line top */}
@@ -246,7 +262,7 @@ export default function Envelope() {
           ask you something..."
         </p>
 
-        <ProposalChoices onYes={handleYes} />
+        {isOpen && <ProposalChoices onYes={handleYes} />}
 
         {/* Gold line bottom */}
         <div
@@ -259,9 +275,10 @@ export default function Envelope() {
         />
       </div>
 
-      {/* Blur overlay — must sit above music player (z:1000) */}
+      {/* Blur overlay — tap outside to dismiss the letter */}
       {isOpen && (
         <div
+          onClick={() => setIsOpen(false)}
           style={{
             position: "fixed",
             inset: 0,
