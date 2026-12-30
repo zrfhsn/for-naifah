@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, stagger } from "animejs";
 // Journey starts :)
-const START_DATE = new Date("2025-05-14T00:00:00");
+const START_DATE = new Date("2026-12-20T00:00:00+06:00");
 
 function getElapsed() {
-  const diff = Date.now() - START_DATE.getTime();
+  const diff = Math.max(0, Date.now() - START_DATE.getTime());
   const totalSeconds = Math.floor(diff / 1000);
   return {
     days: Math.floor(totalSeconds / 86400),
@@ -227,7 +227,7 @@ export default function LoveTimer() {
           opacity: 0,
         }}
       >
-        — together since May 14, 2025 —
+        — in love with you since December 20, 2026 —
       </p>
 
       {/* Timer units */}

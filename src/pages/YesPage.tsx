@@ -7,7 +7,7 @@ export default function YesPage() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const emojiRef = useRef<HTMLSpanElement>(null);
-  const titleText = "My Girlfriend";
+  const titleText = "My Naifah Baby";
 
   useEffect(() => {
     // Animate the title letters
