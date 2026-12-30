@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, HashRouter, Routes, Route } from "react-router-dom";
 import Envelope from "./components/Envelope";
 import HeartScene from "./components/HeartScene";
 import HeroSection from "./components/HeroSection";
@@ -15,8 +15,9 @@ function HomePage() {
   );
 }
 function App() {
+  const Router = import.meta.env.BASE_URL === '/' ? BrowserRouter : HashRouter;
   return (
-    <BrowserRouter>
+    <Router>
       {/* Music Player outside routes - stays on all pages*/}
       <MusicPlayer />
       <Routes>
@@ -24,7 +25,7 @@ function App() {
         <Route path="/yes" element={<YesPage />} />
         {/* More pages to be added here soon */}
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
 
