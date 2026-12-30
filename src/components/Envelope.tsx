@@ -1,18 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate } from "animejs";
 import { useNavigate } from "react-router-dom";
-const MESSAGES = [
-  "Will you be my girlfriend? 💕",
-  "Are you sure? 🥺",
-  "That's not it bestie 😭",
-  "Why are you like this 😤",
-  "babe please 🙏",
-  "ok fine try again 😒",
-  "YOU KEEP MISSING 💀",
-  "I'm not giving up 😤",
-  "Last warning... 👀",
-  "The No button has left the chat 🤭",
-];
+import ProposalChoices from "./ProposalChoices";
 const CONFETTI_PIECES = Array.from({ length: 30 }, (_, i) => ({
   id: i,
   left: `${Math.random() * 100}%`,
@@ -23,7 +12,7 @@ const CONFETTI_PIECES = Array.from({ length: 30 }, (_, i) => ({
   ],
   delay: `${Math.random() * 2}s`,
   duration: `${2 + Math.random() * 3}s`,
-  borderRadius: `Math.random() > 0.5 ? "50%" : "2px"`,
+  borderRadius: Math.random() > 0.5 ? "50%" : "2px",
 }));
 
 const BALLOONS = Array.from({ length: 8 }, (_, i) => ({
@@ -66,18 +55,9 @@ export default function Envelope() {
   const flapRef = useRef<SVGGElement>(null);
   const letterRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLParagraphElement>(null);
-  const yesBtnRef = useRef<HTMLButtonElement>(null);
-  const noBtnRef = useRef<HTMLButtonElement>(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const [saidYes, setSaidYes] = useState(false);
-  const [noAttempts, setNoAttempts] = useState(0);
-  const [noGone, setNoGone] = useState(false);
-  const [noBehind, setNoBehind] = useState(false);
-  const [noStarted, setNoStarted] = useState(false);
-  const [noPos, setNoPos] = useState({ x: 200, y: 200 });
-
-  const message = MESSAGES[Math.min(noAttempts, MESSAGES.length - 1)];
   // Floating loop
   useEffect(() => {
     if (!envelopeRef.current) return;
@@ -94,15 +74,6 @@ export default function Envelope() {
       floatAnim.pause();
     };
   }, []);
-
-  const getRandomPos = () => {
-    const btnW = noBtnRef.current?.offsetWidth ?? 100;
-    const btnH = noBtnRef.current?.offsetHeight ?? 44;
-    const pad = 24;
-    const x = pad + Math.random() * (window.innerWidth - btnW - pad * 2);
-    const y = pad + Math.random() * (window.innerHeight - btnH - pad * 2);
-    return { x, y };
-  };
 
   const handleOpen = () => {
     if (isOpen) return;
@@ -140,28 +111,6 @@ export default function Envelope() {
         ease: "inOutSine",
       });
     }
-  };
-
-  const handleNoClick = () => {
-    if (noGone) return;
-
-    const next = noAttempts + 1;
-    setNoAttempts(next);
-
-    if (next >= 9) {
-      setNoGone(true);
-      return;
-    }
-
-    if (next === 5) {
-      setNoBehind(true);
-    } else {
-      setNoBehind(false);
-    }
-
-    // Set position FIRST then show flying button
-    setNoPos(getRandomPos());
-    setNoStarted(true);
   };
 
   const handleYes = () => {
@@ -242,7 +191,7 @@ export default function Envelope() {
               zIndex: 1,
             }}
           >
-            I knew you would, my love 🌹
+            You just made my day, my love 🌹
           </p>
 
           {/* Countdown */}
@@ -258,7 +207,10 @@ export default function Envelope() {
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          width: "min(340px, 90vw)",
+          width: "min(390px, 90vw)",
+          boxSizing: "border-box",
+          maxHeight: "90dvh",
+          overflowY: "auto",
           background: "#fff5f0",
           borderRadius: "6px",
           padding: "2rem 1.75rem",
@@ -294,89 +246,7 @@ export default function Envelope() {
           ask you something..."
         </p>
 
-        {/* Dynamic message */}
-        <p
-          style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: "1.15rem",
-            color: "#e8375a",
-            fontWeight: 700,
-            marginBottom: "1rem",
-            minHeight: "56px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          {message}
-        </p>
-
-        {/* Resistance is futile */}
-        {noGone && (
-          <p
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "1rem",
-              color: "#c8973a",
-              fontStyle: "italic",
-              marginBottom: "0.75rem",
-            }}
-          >
-            Resistance is futile 💕
-          </p>
-        )}
-
-        {/* Buttons */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "1rem",
-            marginTop: "0.5rem",
-            marginBottom: "0.5rem",
-          }}
-        >
-          {/* YES button */}
-          <button
-            ref={yesBtnRef}
-            onClick={handleYes}
-            style={{
-              padding: "0.6rem 1.5rem",
-              background: "#e8375a",
-              border: "none",
-              borderRadius: "3px",
-              color: "#fff5f0",
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: noGone ? "1.5rem" : "1.05rem",
-              cursor: "pointer",
-              transition: "all 0.4s ease",
-              width: noGone ? "100%" : "auto",
-            }}
-          >
-            Yes ♥
-          </button>
-
-          {/* NO button — shows inline until first click */}
-          {!noStarted && !noGone && (
-            <button
-              ref={noBtnRef}
-              onClick={handleNoClick}
-              style={{
-                padding: "0.6rem 1.5rem",
-                background: "transparent",
-                border: "1px solid #e8375a",
-                borderRadius: "3px",
-                color: "#e8375a",
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "1.05rem",
-                cursor: "pointer",
-              }}
-            >
-              No
-            </button>
-          )}
-        </div>
+        <ProposalChoices onYes={handleYes} />
 
         {/* Gold line bottom */}
         <div
@@ -388,33 +258,6 @@ export default function Envelope() {
           }}
         />
       </div>
-
-      {/* NO button flying around screen after first click */}
-      {noStarted && !noGone && (
-        <button
-          ref={noBtnRef}
-          onClick={handleNoClick}
-          style={{
-            position: "fixed",
-            left: `${noPos.x}px`,
-            top: `${noPos.y}px`,
-            padding: "0.6rem 1.5rem",
-            background: "rgba(255,245,240,0.95)",
-            border: "1px solid #e8375a",
-            borderRadius: "3px",
-            color: "#e8375a",
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "1.05rem",
-            cursor: "pointer",
-            transition: "left 0.25s ease, top 0.25s ease",
-            // At attempt 5 goes behind popup (zIndex 1019 < popup 1020)
-            zIndex: noBehind ? 1019 : 1030,
-            boxShadow: "0 4px 15px rgba(232,55,90,0.3)",
-          }}
-        >
-          No
-        </button>
-      )}
 
       {/* Blur overlay — must sit above music player (z:1000) */}
       {isOpen && (
