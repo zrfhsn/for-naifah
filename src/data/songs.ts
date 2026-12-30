@@ -1,145 +1,47 @@
-export const FEATURED_SONGS = [
+export const SONGS = [
   {
-    id: "SBOwcGnwuKM",
-    title: "Udi Udi",
-    artist: "Aneesh, Sarkar, Henry",
+    "id": "2Vv-BfVoq4g",
+    "title": "Perfect",
+    "artist": "Ed Sheeran"
   },
   {
-    id: "fukGbiPuBjU",
-    title: "I Wanna Be Yours",
-    artist: "Arctic Monkeys",
+    "id": "rLH-akvfK9s",
+    "title": "Bhalobashi Jare",
+    "artist": "Vikings feat. Kaniz Suborna"
   },
   {
-    id: "rWBHbpAo3cg",
-    title: "Rang Jo Lagyo",
-    artist: "Atif Aslam",
+    "id": "6blAEcz2I6c",
+    "title": "Bhalobasha Baki",
+    "artist": "Popeye"
   },
   {
-    id: "n2dVFdqMYGA",
-    title: "Sahiba",
-    artist: "Aditya Rikhari",
+    "id": "85UMIwznm8U",
+    "title": "Din Gelo",
+    "artist": "Habib Wahid"
   },
   {
-    id: "CNgPob9hPO4",
-    title: "Paro",
-    artist: "Aditya Rikhari",
+    "id": "cE4atI_v-Z0",
+    "title": "Main Rang Sharbaton Ka",
+    "artist": "Atif Aslam & Chinmayi Sripaada"
   },
   {
-    id: "u2ah9tWTkmk",
-    title: "Ordinary",
-    artist: "Alex Warren",
+    "id": "O_xFSe4fZuA",
+    "title": "Prithibir Joto Sukh",
+    "artist": "Habib Wahid & Nancy"
   },
   {
-    id: "i0_m90T04uw",
-    title: "Kamariya",
-    artist: "Darshan Raval",
+    "id": "Z3qHAAjTJH4",
+    "title": "Jadu",
+    "artist": "Habib Wahid"
   },
   {
-    id: "fldKt9IIUyU",
-    title: "Made in Japan",
-    artist: "Buck Owens",
+    "id": "ng74uaBTC4s",
+    "title": "Shohorer Duita Gaan",
+    "artist": "Hatirpool Sessions"
   },
   {
-    id: "0IIJxkDtkHY",
-    title: "HUSN",
-    artist: "Anuv Jain",
-  },
-  {
-    id: "6tFM-QTzmxU",
-    title: "O Meri Laila",
-    artist: "Atif Aslam",
-  },
-  {
-    id: "k6dGN3azeqo",
-    title: "Kalank",
-    artist: "Arijit Singh",
-  },
-  {
-    id: "h9l4YS4h1Vq",
-    title: "Honey Pie",
-    artist: "JAWNY",
-  },
-  {
-    id: "PT2_F-1esPk",
-    title: "Closer",
-    artist: "The Chainsmokers",
-  },
-  {
-    id: "i96UO8-GFvw",
-    title: "Aaoge Tum Kabhi",
-    artist: "The Local Train",
-  },
-];
-
-export const PLAYLIST_SONGS = [
-  {
-    id: "8xg3vE8Ie_E",
-    title: "Love Story",
-    artist: "Taylor Swift",
-  },
-  {
-    id: "uWoYIOcOpwU",
-    title: "Love Me Like You Do",
-    artist: "Ellie Goulding",
-  },
-  {
-    id: "fTrqoVSrw1Y",
-    title: "Perfect",
-    artist: "Ed Sheeran",
-  },
-  {
-    id: "f5-IY_Ja1Rw",
-    title: "Her",
-    artist: "JVKE",
-  },
-  {
-    id: "KOdPt6MkpiY",
-    title: "Tera Rastaa Chhodoon Na",
-    artist: "Amitabh Bhattacharya, Anusha Mani",
-  },
-  {
-    id: "8CsuLbpBuN4",
-    title: "Fairy Tale",
-    artist: "Alexander Rybak",
-  },
-  {
-    id: "iWTr4Ex22ls",
-    title: "Suroor",
-    artist: "Aditya Rikhari",
-  },
-  {
-    id: "Bt6TmXqRCb4",
-    title: "There's Nothing Holdin' Me Back",
-    artist: "Shawn Mendes",
-  },
-  {
-    id: "M6ZZKNPrSPw",
-    title: "I WANNA BE YOUR SLAVE",
-    artist: "Måneskin",
-  },
-  {
-    id: "n5CxWkohlCs",
-    title: "Samjho Na X Wishes Mashup",
-    artist: "Aditya Rikhari, Talwiinder, Hasan Rasheem",
-  },
-  {
-    id: "-2zKk6ICRf8",
-    title: "Someone You Loved",
-    artist: "Lewis Capaldi",
-  },
-  {
-    id: "wmUJwQNGK3k",
-    title: "JO TUM MERE HO",
-    artist: "Anuv Jain",
-  },
-  {
-    id: "9n4en68ibNI",
-    title: "Tu Jaane Na",
-    artist: "Atif Aslam",
-  },
-  {
-    id: "8mtxEbvzkHs",
-    title: "Матушка",
-    artist: "Татьяна Куртукова",
-  },
+    "id": "JV4IE_4Q7UM",
+    "title": "Bibhor",
+    "artist": "Level Five"
+  }
 ];

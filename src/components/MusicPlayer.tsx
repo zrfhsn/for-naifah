@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { FEATURED_SONGS, PLAYLIST_SONGS } from "../data/songs";
+import { SONGS } from "../data/songs";
 
 declare global {
   interface Window {
@@ -41,12 +41,13 @@ declare global {
   }
 }
 
-/*   Queue setup                              
-   One random featured song opens. Rest splice in after opener ends.    */
-const _openerIdx = Math.floor(Math.random() * FEATURED_SONGS.length);
-const _opener = FEATURED_SONGS[_openerIdx];
-const _restFeat = FEATURED_SONGS.filter((_, i) => i !== _openerIdx);
-const _initialQ = [_opener, ...PLAYLIST_SONGS];
+/* Shuffle the entire playlist once per page load; every song is equally likely to start. */
+const _initialQ = [...SONGS];
+for (let i = _initialQ.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [_initialQ[i], _initialQ[j]] = [_initialQ[j], _initialQ[i]];
+}
+const _opener = _initialQ[0];
 
 const isMobile = () => typeof window !== "undefined" && window.innerWidth < 600;
 
@@ -499,12 +500,8 @@ const PlaylistItems = ({
 );
 
 export default function MusicPlayer() {
-  const [songs, setSongs] = useState(_initialQ);
+  const songs = _initialQ;
   const songsRef = useRef(songs);
-  const featuredAddedRef = useRef(false);
-  useEffect(() => {
-    songsRef.current = songs;
-  }, [songs]);
 
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -526,7 +523,6 @@ export default function MusicPlayer() {
   const shuffleRef = useRef(shuffle);
   const pendingPlayRef = useRef(false);
   const goNextRef = useRef<() => void>(() => {});
-  const goToRef = useRef<(i: number) => void>(() => {});
   const startTickRef = useRef<() => void>(() => {});
   const stopTickRef = useRef<() => void>(() => {});
 
@@ -595,7 +591,6 @@ export default function MusicPlayer() {
     indexRef.current = index;
     shuffleRef.current = shuffle;
     goNextRef.current = goNext;
-    goToRef.current = goTo;
     startTickRef.current = startTick;
     stopTickRef.current = stopTick;
   }, [index, shuffle, goNext, goTo, startTick, stopTick]);
@@ -639,27 +634,9 @@ export default function MusicPlayer() {
               setPlaying(false);
               stopTickRef.current();
             } else if (e.data === ENDED) {
-              if (
-                !featuredAddedRef.current &&
-                indexRef.current === 0 &&
-                _restFeat.length > 0
-              ) {
-                featuredAddedRef.current = true;
-                const ns = [
-                  songsRef.current[0],
-                  ..._restFeat,
-                  ...songsRef.current.slice(1),
-                ];
-                songsRef.current = ns;
-                setSongs(ns);
-                setPlaying(false);
-                stopTickRef.current();
-                goToRef.current(1);
-              } else {
-                setPlaying(false);
-                stopTickRef.current();
-                goNextRef.current();
-              }
+              setPlaying(false);
+              stopTickRef.current();
+              goNextRef.current();
             }
           },
         },
